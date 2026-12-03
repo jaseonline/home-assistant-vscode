@@ -18,12 +18,13 @@ description: >
 - **Repo:** `github.com/JaseOnline/home-assistant-vscode` — personal fork of `keesschollaart81/vscode-home-assistant` (remote `upstream`)
 - **Local path:** `D:\Projects\active\home-assistant-vscode`
 - **Repo-wide build, test, release and architecture notes live in the project `CLAUDE.md`** — this skill covers the theme, grammars and schema history.
-- **Publisher:** `JaseOnline`  |  **Version:** see root `version` file (1.1.20 at 2026-11-05)  |  **VS Code engine:** `^1.99.0`
+- **Publisher:** `JaseOnline`  |  **Version:** see root `version` file (1.1.23 at 2026-12-03)  |  **VS Code engine:** `^1.99.0`
 - **Language ID:** `home-assistant` (`.yaml`, `.yml`)  |  `home-assistant-jinja` (`.jinja`)
 
 Fork-specific additions vs upstream:
+
 | Area | Location | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | HA Neon Dark theme | `src/themes/` + `src/parts/` | Neon VS Code colour theme for HA YAML |
 | Build assembler | `scripts/build-theme.js` | Merges parts → single theme JSON |
 | Card-mod CSS grammar | `src/grammars/card-mod-css.tmLanguage.json` | Syntax highlighting inside `card_mod:` blocks |
@@ -40,7 +41,7 @@ Fork-specific additions vs upstream:
 **Never edit `src/themes/ha-neon-dark-color-theme.json` directly.** It is the assembled output. Always edit the source parts in `src/parts/` and rebuild.
 
 | Part file | Key in output | Contents |
-|---|---|---|
+| --- | --- | --- |
 | `src/parts/palette.json` | — (resolved at build) | Named colours; parts reference them as `$name` / `$name@AA` (alpha). Unknown token fails the build |
 | `src/parts/meta.json` | top-level | `name`, `type`, `semanticHighlighting` |
 | `src/parts/workbench.json` | `colors` | All VS Code UI / workbench colours |
@@ -49,6 +50,7 @@ Fork-specific additions vs upstream:
 | `src/parts/semantic.json` | `semanticTokenColors` | Semantic token overrides |
 
 **Build command:**
+
 ```bash
 node scripts/build-theme.js
 # or as part of full compile:
@@ -62,7 +64,7 @@ npm run compile
 The theme is **neon-on-black** — pure `#0f0f0f` background, saturated neon foregrounds. Colours are intentional and consistent; don't substitute muted alternatives. Core palette:
 
 | Colour | Hex | Used for |
-|---|---|---|
+| --- | --- | --- |
 | Neon blue | `#00b4ff` | Entity IDs, bracket pair 1, shadow-DOM `$:` keys |
 | Neon yellow | `#ffff00` | Entity domains (prefix before `.`) |
 | Neon magenta | `#ff00ff` | Entity names (part after `.`) |
@@ -89,7 +91,7 @@ The theme is **neon-on-black** — pure `#0f0f0f` background, saturated neon for
 These scopes are what the grammar emits; the theme colours them. When adding new grammar rules, define scopes here to colour them:
 
 | Scope suffix | Colour | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `constant.other.entity-id.*` | `#00b4ff` | Full entity ID |
 | `support.type.domain.*` | `#ffff00` | Domain prefix (e.g. `light`) |
 | `entity.other.entity-name.*` | `#ff00ff` | Entity name suffix (e.g. `living_room`) |
@@ -124,7 +126,7 @@ All HA scopes use the suffix `.home-assistant` or `.homeassistant` — both are 
 ### Grammar Files
 
 | File | scopeName | Injects into | Purpose |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `syntaxes/external/YAML.tmLanguage` | `source.home-assistant` | — (base) | Base YAML grammar |
 | `syntaxes/home-assistant/jinja-*.tmLanguage` | `injection.homeassistant.jinja-*` | `source.home-assistant` | Jinja2 injection layers |
 | `src/grammars/js-block.tmLanguage.json` | `js-block.injection` | `source.home-assistant`, `source.yaml` | Button-Card `[[[...]]]` JS blocks |
@@ -134,6 +136,7 @@ All HA scopes use the suffix `.home-assistant` or `.homeassistant` — both are 
 ### card-mod CSS Grammar
 
 Injects into `source.home-assistant` and highlights:
+
 - HA element selectors: `ha-*`, `hui-*`, `mwc-*` → `entity.name.tag.css.ha-element.homeassistant`
 - CSS custom properties: `--var-name` → `variable.other.custom-property.ha.homeassistant`
 - Property names → `support.type.property-name.css.homeassistant`
@@ -178,22 +181,34 @@ npm test
 ```
 
 **Node / toolchain setup:**
+
 - **Node version:** `22` LTS (pinned in `.nvmrc`). Managed by **fnm** — auto-switches on `cd`. Run `fnm install 22` if a fresh machine.
 - **npm/npx:** bundled with Node 22 via fnm. Available at `C:\Users\jason\.local\bin` (global prefix). No pnpm/yarn needed.
 - `vsce` installed globally: `npm install -g @vscode/vsce` → lands at `C:\Users\jason\.local\bin\vsce`.
 
 **Important build gotchas:**
+
 - `npm install --ignore-scripts` on Windows — avoids `EINVAL` on `utf-8-validate`/`bufferutil` native bindings.
 - `generateSchemas.ts` **must** run via `ts-node`, not the compiled JS — it uses `__dirname` to find `.ts` source files.
 - The `compile` script runs: `build-theme.js` → `generateSchemas.ts --quick` → `tsc` language-service → `tsc` root → `node scripts/bundle.js`.
 - Bundler is esbuild (via `scripts/bundle.js`), not webpack.
 
 **Package:** use `build.ps1` at the repo root. It compiles, runs `vsce package --no-dependencies` (out/ is already an esbuild bundle), names the file from package.json, and fails if `.remember/` or `.claude/` leak into the package.
+
 ```powershell
 .\build.ps1               # compile + package home-assistant-vscode-<version>.vsix
 .\build.ps1 -Install      # ...and install into VS Code (then Developer: Reload Window)
 .\build.ps1 -SkipCompile  # repackage the existing out/ folder
 ```
+
+---
+
+## Branches & Dependencies (2026-12-03)
+
+- **`origin` holds only `main`** plus live Dependabot PR branches. On 2026-12-03 the merged 1.1.15–1.1.20 branches and the ~75 branches inherited from upstream (`frenck-*`, old Dependabot, `copilot/*`) were deleted from `origin`. The `frenck-*` branches still exist on `upstream`, and their unique work (label_id checks, timer, groups) is already in `main`. Work on short-lived branches and delete them after merging.
+- **Dependabot PRs:** `claude_auto_review.yml` skips them (`if: github.event.pull_request.user.login != 'dependabot[bot]'`), because the action rejects bot actors. Judge them by the Build & Test check and a local `npm test`.
+- **`ws` is pinned exactly** in root `package.json` and is a runtime dependency, so `npm audit fix` never moves it: bump it with `npm install ws@<x> --save-exact --ignore-scripts`. Check what ships with `npm audit --omit=dev` (0 findings at 1.1.23).
+- **Known residual advisories (dev-only, no upstream fix):** serialize-javascript 6.0.2 and minimatch 9.0.9, pulled in by mocha, `@vscode/test-cli`, c8 and test-exclude. The only fix is npm `overrides`, which could break mocha, so they are left alone.
 
 ---
 
@@ -206,7 +221,7 @@ See the project `CLAUDE.md` (two-process model, credential flow, AuthMiddleware,
 ## Pending Work Tracks
 
 | Track | Status | Description |
-|---|---|---|
+| --- | --- | --- |
 | Track 2 | ✅ Complete | HA entity ID / service call / custom card injection grammar — done |
 | Track 3 | Mostly done (1.1.20) | Schema generator fix + staleness fixes in `src/language-service/src/schemas/` — see detail below |
 
@@ -227,6 +242,7 @@ See the project `CLAUDE.md` (two-process model, credential flow, AuthMiddleware,
 **Real-config sweep after 1.1.20:** 0 schema findings in Jason's own files except 6 legacy `platform:` notices in automations.yaml (Evening Lights, Front Door reset, Host Reboot). Third-party blueprints: legacy notices + 2 follow-on warnings.
 
 **Remaining gaps:**
+
 - 6 missing selectors in `selectors.ts`: `app`, `serial_port`, `statistic`, `numeric_threshold`, `choose`, `automation_behavior`
 - Template `LightItem` missing `color_temp_kelvin`, `min_color_temp_kelvin`, `max_color_temp_kelvin`
 - Legacy syntax on one trigger cascades into misleading "closest branch" errors (e.g. `Value must be "webostv.turn_on"`) — yaml-language-server anyOf reporting
@@ -236,7 +252,7 @@ See the project `CLAUDE.md` (two-process model, credential flow, AuthMiddleware,
 ## Key Files Quick Reference
 
 | File | What it is |
-|---|---|
+| --- | --- |
 | `src/parts/tokens-ha.json` | HA-specific token colour rules — **edit this for theme colour changes to HA syntax** |
 | `src/parts/tokens-general.json` | General token rules (Jinja2, JS, CSS, etc.) |
 | `src/parts/workbench.json` | All VS Code UI colours |
