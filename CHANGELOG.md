@@ -6,6 +6,18 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [1.1.23] - 2026-12-03
+
+### Security
+
+- `ws` 8.23.1, which the extension uses for its WebSocket connection to Home Assistant. Fixes GHSA-37g9-w4hg-h9qr (memory exhaustion from unbounded automatic pong responses), which affects 8.0.0 up to 8.23.0.
+- `npm audit fix` in both packages: the language service has no known vulnerabilities, and nothing that ships has any. The remaining advisories are in dev-only test tooling (mocha, `@vscode/test-cli`, c8), for which no fix is available.
+- Dev dependencies: glob 14 (used by the test runner), brace-expansion, form-data, terser and minimatch.
+
+### Changed
+
+- CI: GitHub Actions are pinned to commit SHAs. The Claude auto-review workflow skips Dependabot pull requests, which it could not review.
+
 ## [1.1.22] - 2026-11-06
 
 ### Security
