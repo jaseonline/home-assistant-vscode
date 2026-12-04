@@ -8,7 +8,9 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
-    target-branch: dev
+    groups:
+      dev-dependencies:
+        dependency-type: "development"
   - package-ecosystem: npm
     directory: "/src/language-service"
     schedule:
@@ -17,7 +19,9 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
-    target-branch: dev
+    groups:
+      dev-dependencies:
+        dependency-type: "development"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -26,4 +30,6 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
-    target-branch: dev
+    groups:
+      actions:
+        patterns: ["*"]
