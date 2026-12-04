@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+### Security
+
+- npm overrides move the test tooling (mocha, `@vscode/test-cli`, `test-exclude`) to glob 14 and minimatch 11.0.10, and `serialize-javascript` to 7.1.5. Fixes five Dependabot alerts in dev-only dependencies.
+
 ## [1.1.23] - 2026-12-03
 
 ### Security

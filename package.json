@@ -854,5 +854,20 @@
     "ws": "8.23.1",
     "yaml": "2.9.0",
     "yaml-language-server": "1.23.0"
+  },
+  "overrides": {
+    "mocha": {
+      "glob": "$glob",
+      "minimatch": "^11.0.10"
+    },
+    "@vscode/test-cli": {
+      "glob": "$glob",
+      "minimatch": "^11.0.10"
+    },
+    "test-exclude": {
+      "glob": "$glob",
+      "minimatch": "^11.0.10"
+    },
+    "serialize-javascript": "^7.1.5"
   }
 }
