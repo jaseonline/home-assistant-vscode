@@ -1230,7 +1230,7 @@ export class HaConnection implements IHaConnection {
       });
 
       console.log(
-        `Service Call ${domain}.${service} made succesfully, response:`,
+        `Service Call ${domain}.${service} made successfully, response:`,
       );
       console.log(JSON.stringify(resp.data, null, 1));
     } catch (error) {

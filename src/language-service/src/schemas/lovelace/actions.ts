@@ -75,7 +75,7 @@ interface PerformActionAction {
   confirmation?: Confirmation | boolean;
 
   /**
-   * Defines the target (area(s), device(s) and entitie(s)) to perform this action on.
+   * Defines the target (area(s), device(s) and entity(s)) to perform this action on.
    * https://www.home-assistant.io/lovelace/actions/#target
    */
   target?: {

@@ -84,7 +84,7 @@ interface BaseItem {
    */
   trace?: {
     /**
-     * The number of automation traces tha are stored for this automation.
+     * The number of automation traces the are stored for this automation.
      * https://www.home-assistant.io/docs/automation/yaml/#number-of-debug-traces-stored
      */
     stored_traces?: PositiveInteger;

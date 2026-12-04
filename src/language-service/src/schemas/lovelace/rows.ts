@@ -276,7 +276,7 @@ interface ButtonEntityRow extends EntityRow {
 
 export interface SectionRow {
   /**
-   * Devides a card by a new section.
+   * Divides a card by a new section.
    * https://www.home-assistant.io/lovelace/entities/#section
    */
   type: "section";

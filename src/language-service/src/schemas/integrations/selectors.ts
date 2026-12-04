@@ -656,7 +656,7 @@ export interface SelectSelector {
     custom_value?: boolean;
 
     /**
-     * This can be either `list` or `dropdown` mode. when not specificied, small lists (5 items or less), are displayed as radio buttons. When more items are added, a dropdown list is used.
+     * This can be either `list` or `dropdown` mode. when not specified, small lists (5 items or less), are displayed as radio buttons. When more items are added, a dropdown list is used.
      * https://www.home-assistant.io/docs/blueprint/selectors/#select-selector
      */
     mode?: "list" | "dropdown";

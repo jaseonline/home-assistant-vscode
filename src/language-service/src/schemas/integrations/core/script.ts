@@ -79,7 +79,7 @@ interface BaseItem {
    */
   trace?: {
     /**
-     * The number of automation traces tha are stored for this script.
+     * The number of automation traces the are stored for this script.
      */
     stored_traces?: PositiveInteger;
   };
@@ -111,7 +111,7 @@ interface Field {
   description?: string;
 
   /**
-   * An example value for this script paramter.
+   * An example value for this script parameter.
    * https://www.home-assistant.io/integrations/script/#example
    */
   example?: string;

@@ -170,7 +170,7 @@ export interface DeviceCondition {
   condition?: "device";
 
   /**
-   * The internal ID of the device to preform a conditional test on.
+   * The internal ID of the device to perform a conditional test on.
    */
   device_id: string;
 

@@ -63,11 +63,10 @@ my_neumorphic:
   subtitle-font-size: "1rem"
   small-font-size: "0.9rem"
 
-  # Northern Line: black  
+  # Northern Line: black
   mush-rgb-northern: "0, 0, 0"
   # Bakerloo Line: brown
   mush-rgb-bakerloo: "150, 100, 60"
-  
 
   body-font: "var(--body-font-weight) var(--body-font-size) var(--font-stack)"
   card-title-font: "var(--card-title-font-weight) var(--card-title-font-size) var(--font-stack)"
@@ -184,7 +183,6 @@ my_neumorphic:
   ha-icon-button-size: "35px"
   wa-form-control-padding-inline: ".6rem 1.5rem"
 
-
   #################################
   # Navbar Card
   # https://joseluis9595.github.io/lovelace-navbar-card/docs/introduction
@@ -208,7 +206,6 @@ my_neumorphic:
   control-slider-thickness: "0.5rem"
   control-slider-background-opacity: "1"
   control-slider-background: "transparent"
-
 
   #################################
   # CARD_MOD: hui-root
@@ -238,7 +235,6 @@ my_neumorphic:
         border: 0 !important;
         box-shadow: var(--shadow-inset) !important;
       }
-
 
   #################################
   # CARD_MOD: ha-card
@@ -505,7 +501,6 @@ my_neumorphic:
         --dialog-surface-position: relative;
       }
 
-
   # # Buttons on more-info update and info pop-ups
   # ha-more-info-info $ more-info-content $ more-info-update $ ha-button $: |
   #   :host .button {
@@ -518,7 +513,6 @@ my_neumorphic:
   #     --ha-color-fill-primary-loud-active: var(--grey-1-color);
   #     --ha-color-fill-primary-loud-hover: var(--grey-1-color);
   #   }
-
 
   # # Buttons on type-browser-mod-popup
   # ha-button:
@@ -576,7 +570,6 @@ my_neumorphic:
   #     box-shadow: var(--shadow-button-inset);
   #     color: var(--ha-color-on-disabled-quiet);
   #   }
-
 
   #################################
   # CARD_MOD: ha-top-app-bar-fixed
@@ -707,7 +700,7 @@ my_neumorphic:
       background-color: hsl(290, 100%, 50%);
     }
 
-  drawer-modal-selector: 'home-assistant-main$ha-drawer$'
+  drawer-modal-selector: "home-assistant-main$ha-drawer$"
   drawer-modal-style: |
     aside.mdc-drawer {
       box-shadow: var(--shadow-outset);
@@ -752,8 +745,6 @@ my_neumorphic:
   #     --primary-light-color: hsla(290, 100%, 50%, 1);
   #     --primary-dark-color: hsla(310, 100%, 50%, 1);
   #   }
-
-
 
   # ============================================================================
   # MODE DEFINITIONS - Light and Dark
@@ -1093,7 +1084,6 @@ my_neumorphic:
       ha-card-backdrop-filter: "blur(2px)"
       md-list-container-color: "transparent"
 
-
       ha-progress-bar-track-color: "var(--slider-color)"
       ha-progress-bar-track-height: "0.5rem"
       ha-progress-bar-border-radius: "5px"
@@ -1209,10 +1199,8 @@ my_neumorphic:
       paper-toast-background-color: "#E8E4DF"
       paper-toast-color: "#2A2A2E"
 
-
       # --- Chip Styling ---
       # chip-background-color: "#222226"
       # chip-text-color: "#E8E4DF"
       # chip-icon-color: "#A8A4A0"
       chip-box-shadow: "var(--shadow-outset)"
-

@@ -1,0 +1,17 @@
+---
+# Super-linter's defaults, adjusted for this repository.
+MD004: false # Unordered list style
+MD007:
+  indent: 2 # Unordered list indentation
+MD013: false # Paragraphs and table rows are written on one line
+MD024:
+  siblings_only: true # The changelog repeats Added/Fixed under each version
+MD026:
+  punctuation: ".,;:!。，；:" # List of not allowed
+MD029: false # Ordered list item prefix
+MD033: false # Allow inline HTML
+MD036: false # Emphasis used instead of a heading
+MD041: false # The README opens with a banner; issue templates open with instructions
+MD060: false # Table pipe spacing
+
+blank_lines: false # Error on blank lines

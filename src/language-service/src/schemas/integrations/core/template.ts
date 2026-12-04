@@ -788,7 +788,7 @@ interface SwitchItem {
   turn_on: Action | Action[];
 
   /**
-   * An ID that uniquely identifies this switch. Set this to an unique value to allow customization trough the UI.
+   * An ID that uniquely identifies this switch. Set this to an unique value to allow customization through the UI.
    * https://www.home-assistant.io/integrations/switch.template#unique_id
    */
   unique_id?: string;
@@ -1182,7 +1182,7 @@ export interface LockPlatformSchema extends PlatformSchema {
   optimistic?: boolean;
 
   /**
-   * An ID that uniquely identifies this lock. Set this to an unique value to allow customization trough the UI.
+   * An ID that uniquely identifies this lock. Set this to an unique value to allow customization through the UI.
    * https://www.home-assistant.io/integrations/lock.template/#unique_id
    */
   unique_id?: string;
@@ -1286,19 +1286,19 @@ export interface WeatherPlatformSchema extends PlatformSchema {
   dew_point_template?: Template;
 
   /**
-   * Defines templates for the daily forcast data.
+   * Defines templates for the daily forecast data.
    * https://www.home-assistant.io/integrations/weather.template#forecast_template
    */
   forecast_daily_template?: Template;
 
   /**
-   * Defines templates for the twice daily forcast data.
+   * Defines templates for the twice daily forecast data.
    * https://www.home-assistant.io/integrations/weather.template#forecast_template
    */
   forecast_twice_daily_template?: Template;
 
   /**
-   * Defines templates for the hourly forcast data.
+   * Defines templates for the hourly forecast data.
    * https://www.home-assistant.io/integrations/weather.template#forecast_template
    */
   forecast_hourly_template?: Template;
@@ -1438,7 +1438,7 @@ interface AlarmControlPanelPlatformItem {
   name?: string;
 
   /**
-   * An ID that uniquely identifies this alarm control panel. Set this to an unique value to allow customization trough the UI.
+   * An ID that uniquely identifies this alarm control panel. Set this to an unique value to allow customization through the UI.
    * https://www.home-assistant.io/integrations/alarm_control_panel.template/#unique_id
    */
   unique_id?: string;
@@ -1598,7 +1598,7 @@ interface CoverPlatformItem {
   tilt_template?: Template;
 
   /**
-   * An ID that uniquely identifies this cover. Set this to an unique value to allow customization trough the UI.
+   * An ID that uniquely identifies this cover. Set this to an unique value to allow customization through the UI.
    * https://www.home-assistant.io/integrations/cover.template/#unique_id
    */
   unique_id?: string;
@@ -1696,7 +1696,7 @@ interface FanPlatformItem {
   turn_on: Action | Action[];
 
   /**
-   * An ID that uniquely identifies this fan. Set this to an unique value to allow customization trough the UI.
+   * An ID that uniquely identifies this fan. Set this to an unique value to allow customization through the UI.
    * https://www.home-assistant.io/integrations/fan.template/#unique_id
    */
   unique_id?: string;
@@ -1854,7 +1854,7 @@ interface LightPlatformItem {
   turn_on: Action | Action[];
 
   /**
-   * An ID that uniquely identifies this light. Set this to an unique value to allow customisation trough the UI.
+   * An ID that uniquely identifies this light. Set this to an unique value to allow customisation through the UI.
    * https://www.home-assistant.io/integrations/light.template#unique_id
    */
   unique_id?: string;
@@ -1972,7 +1972,7 @@ interface SwitchPlatformItem {
   turn_on: Action | Action[];
 
   /**
-   * An ID that uniquely identifies this switch. Set this to an unique value to allow customization trough the UI.
+   * An ID that uniquely identifies this switch. Set this to an unique value to allow customization through the UI.
    * https://www.home-assistant.io/integrations/switch.template#unique_id
    */
   unique_id?: string;
@@ -2064,7 +2064,7 @@ interface VacuumPlatformItem {
   stop?: Action | Action[];
 
   /**
-   * An ID that uniquely identifies this vacuum. Set this to an unique value to allow customization trough the UI.
+   * An ID that uniquely identifies this vacuum. Set this to an unique value to allow customization through the UI.
    * https://www.home-assistant.io/integrations/vacuum.template#unique_id
    */
   unique_id?: string;

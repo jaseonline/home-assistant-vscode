@@ -1,8 +1,5 @@
 {
   "permissions": {
-    "allow": [
-      "PowerShell(npm *)",
-      "PowerShell(node *)"
-    ]
+    "allow": ["PowerShell(npm *)", "PowerShell(node *)"]
   }
 }

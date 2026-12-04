@@ -18,7 +18,7 @@ Configure VS Code for optimal team productivity and consistency.
 
 ## Workspace Structure
 
-```
+```text
 .vscode/
 ├── settings.json        # Workspace settings
 ├── extensions.json      # Recommended extensions

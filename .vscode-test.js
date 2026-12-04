@@ -1,5 +1,5 @@
 // .vscode-test.js
-const { defineConfig } = require('@vscode/test-cli');
+const { defineConfig } = require("@vscode/test-cli");
 
 // Run the test instance in a clean environment:
 // - VSCODE_*/ELECTRON_*/crashpad vars leak in when tests are started from a
@@ -16,18 +16,18 @@ for (const key of Object.keys(process.env)) {
 }
 
 module.exports = defineConfig({
-  label: 'Home Assistant Extension Tests',
-  files: 'out/test/**/*.test.js',
-  workspaceFolder: './test-workspace',
+  label: "Home Assistant Extension Tests",
+  files: "out/test/**/*.test.js",
+  workspaceFolder: "./test-workspace",
   mocha: {
-    ui: 'tdd',
+    ui: "tdd",
     timeout: 20000,
-    color: true
+    color: true,
   },
   // Use stable version of VS Code
-  version: 'stable',
+  version: "stable",
   // Use Insiders version for development (uncomment to use Insiders)
   // version: 'insiders',
   // Disable all other extensions during tests
-  launchArgs: ['--disable-extensions']
+  launchArgs: ["--disable-extensions"],
 });

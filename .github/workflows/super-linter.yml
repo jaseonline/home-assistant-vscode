@@ -1,0 +1,27 @@
+# Lints the whole repository on each push or pull request, through the shared workflow in repo-template.
+name: Lint Code Base
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    permissions:
+      contents: read
+      packages: read
+      statuses: write
+    uses: jaseonline/repo-template/.github/workflows/reusable-super-linter.yml@ef8009c3a6ae8bb9cdf457f63a2fb699ea9877c9 # v1.3.0
+    with:
+      # This fork lints with ESLint and Prettier (`npm run lint`, run by the VS Code Extension workflow), so Biome is off.
+      # mypy and SQL linting are off too.
+      disabled_linters: BIOME_FORMAT BIOME_LINT PYTHON_MYPY SQLFLUFF
+      # Left out: test fixtures (some are invalid on purpose), vendored grammars, and JSON files that carry comments
+      filter_regex_exclude: >-
+        .*(stacks/|test-workspace/|test-ha-detection/|test-non-ha-detection/|syntaxes/external/|\.vscode/|language-configuration\.json|src/language-service/tsconfig\.json).*

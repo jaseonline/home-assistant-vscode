@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up credentials in the secrets validation fixtures"
+paths = ['''test-workspace/secrets\.yaml$''', '''src/test/suite/secrets-validation-mock\.test\.ts$''']

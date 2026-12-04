@@ -79,7 +79,7 @@ export interface ChooseActionItem {
    */
   enabled?: boolean;
   /**
-   * Only preform the sequence of actions if this condition/these conditions match.
+   * Only perform the sequence of actions if this condition/these conditions match.
    * https://www.home-assistant.io/docs/scripts/#choose-a-group-of-actions
    */
   conditions: Condition | Condition[] | IncludeList;
@@ -416,7 +416,7 @@ export interface ServiceAction {
   entity_id?: Entities | "all" | "none" | null | Template;
 
   /**
-   * Defines the target (area(s), device(s) and entitie(s)) to execute this service call on.
+   * Defines the target (area(s), device(s) and entity(s)) to execute this service call on.
    * https://www.home-assistant.io/docs/scripts/service-calls
    */
   target?:

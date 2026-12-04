@@ -1,0 +1,5 @@
+[codespell]
+skip = package-lock.json,*/package-lock.json,*.log,.git
+# configRes is a variable; FO, Nome, te and ZAR are values in the schema lists; iif is a Jinja filter;
+# ligths and sequenze are deliberate mistakes in tests; "ue" appears in the workspace-setup skill.
+ignore-words-list = configres,fo,nome,te,zar,iif,ligths,sequenze,ue

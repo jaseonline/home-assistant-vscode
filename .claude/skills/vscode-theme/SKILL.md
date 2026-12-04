@@ -33,7 +33,7 @@ This skill includes a theme builder script that enables efficient theme creation
 
 ### Directory Structure
 
-```
+```text
 <theme-id>/
 ├── .vscodeignore          # Excludes parts/ from .vsix
 ├── package.json           # Extension manifest

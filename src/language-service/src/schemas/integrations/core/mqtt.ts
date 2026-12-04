@@ -2326,7 +2326,7 @@ export interface SensorItem extends BaseItem {
   force_update?: boolean;
 
   /**
-   * The MQTT topic subscribed to receive timestamps for when an accumulating sensor such as an energy meter was reset. If the sensor never resets, set last_reset_topic to same as state_topic and set the last_reset_value_template to a constant valid timstamp, for example UNIX epoch 0: 1970-01-01T00:00:00+00:00.
+   * The MQTT topic subscribed to receive timestamps for when an accumulating sensor such as an energy meter was reset. If the sensor never resets, set last_reset_topic to same as state_topic and set the last_reset_value_template to a constant valid timestamp, for example UNIX epoch 0: 1970-01-01T00:00:00+00:00.
    * https://www.home-assistant.io/integrations/sensor.mqtt#last_reset_topic
    */
   last_reset_topic?: string;

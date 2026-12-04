@@ -1,0 +1,6 @@
+---
+# Don't report passed checks in output
+quiet: true
+skip-path:
+  # Test fixtures: the values in secrets.yaml are made up
+  - test-workspace

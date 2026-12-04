@@ -17,12 +17,16 @@ jobs:
 
     steps:
       - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: 🏗 Set up NodeJS
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version-file: ".nvmrc"
+          # No dependency cache: these builds produce release artifacts
+          package-manager-cache: false
 
       - name: 🔎 Check tag matches package.json
         id: version
@@ -56,8 +60,10 @@ jobs:
 
       - name: 📦 Package .vsix
         id: package
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          vsix="home-assistant-vscode-${{ steps.version.outputs.version }}.vsix"
+          vsix="home-assistant-vscode-$VERSION.vsix"
           npx --yes @vscode/vsce@4.1.0 package --no-dependencies -o "$vsix"
           # Same guard as build.ps1: session-memory and Claude files must never ship
           if npx --yes @vscode/vsce@4.1.0 ls --no-dependencies | grep -E '^\.(remember|claude)/'; then
@@ -67,8 +73,10 @@ jobs:
           echo "vsix=$vsix" >> "$GITHUB_OUTPUT"
 
       - name: 📝 Extract release notes from CHANGELOG
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          version="${{ steps.version.outputs.version }}"
+          version="$VERSION"
           awk -v ver="$version" '
             index($0, "## [" ver "]") == 1 { found = 1; next }
             found && /^## \[/ { exit }
@@ -82,8 +90,10 @@ jobs:
       - name: 🚀 Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          VSIX: ${{ steps.package.outputs.vsix }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "${{ steps.package.outputs.vsix }}" \
-            --title "${{ steps.version.outputs.version }}" \
+          gh release create "$GITHUB_REF_NAME" "$VSIX" \
+            --title "$VERSION" \
             --notes-file release-notes.md \
             --verify-tag

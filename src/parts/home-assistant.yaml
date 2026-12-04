@@ -660,12 +660,6 @@ views:
             display: none !important;
           }
 
-
-
-
-
-
-
   - title: Transport
     path: transport
     icon: mdi:bus-clock
