@@ -852,7 +852,7 @@
     "vscode-languageserver-textdocument": "^1.0.12",
     "vscode-uri": "3.1.0",
     "ws": "8.23.1",
-    "yaml": "2.9.0",
+    "yaml": "2.9.1",
     "yaml-language-server": "1.23.0"
   },
   "overrides": {
