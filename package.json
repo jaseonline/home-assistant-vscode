@@ -846,7 +846,7 @@
     "utf-8-validate": "^6.0.5",
     "uuid": "^13.0.0",
     "vscode-json-languageservice": "^5.6.4",
-    "vscode-languageclient": "^9.0.1",
+    "vscode-languageclient": "^12.0.0",
     "vscode-languageserver": "^9.0.1",
     "vscode-languageserver-protocol": "3.17.5",
     "vscode-languageserver-textdocument": "^1.0.12",
