@@ -6,6 +6,11 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+### Changed
+
+- Language service lock file: `vscode-json-languageservice` 5.7.2 (matching the shipped extension) and `axios` 1.21.1.
+- Dependabot ignores major updates that need code changes, and the packages whose newer releases fail the type check.
+
 ### Security
 
 - npm overrides move the test tooling (mocha, `@vscode/test-cli`, `test-exclude`) to glob 14 and minimatch 11.0.10, and `serialize-javascript` to 7.1.5. Fixes five Dependabot alerts in dev-only dependencies.
