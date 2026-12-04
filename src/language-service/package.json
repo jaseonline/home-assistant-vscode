@@ -34,15 +34,15 @@
   },
   "devDependencies": {
     "@types/mocha": "10.0.10",
-    "@types/node": "24.10.1",
+    "@types/node": "24.19.4",
     "@types/vscode": "1.48.0",
-    "@types/ws": "8.18.1",
+    "@types/ws": "8.18.2",
     "@types/yaml": "1.9.7",
     "rimraf": "6.1.4",
     "ts-loader": "^9.2.8",
     "ts-node": "10.9.2",
     "typescript": "5.9.3",
-    "typescript-json-schema": "0.67.0",
+    "typescript-json-schema": "0.68.0",
     "vscode-test": "^1.4.0"
   },
   "dependencies": {
