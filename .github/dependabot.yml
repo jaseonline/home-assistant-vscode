@@ -29,6 +29,8 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "yaml-language-server"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "vscode-languageclient"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "vscode-languageserver"
         update-types: ["version-update:semver-major"]
       - dependency-name: "vscode-languageserver-protocol"
@@ -72,6 +74,8 @@ updates:
       - dependency-name: "uuid"
         update-types: ["version-update:semver-major"]
       - dependency-name: "yaml-language-server"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vscode-languageclient"
         update-types: ["version-update:semver-major"]
       - dependency-name: "vscode-languageserver"
         update-types: ["version-update:semver-major"]

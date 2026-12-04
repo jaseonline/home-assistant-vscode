@@ -493,7 +493,7 @@ export class HomeAssistantLanguageService {
     while (currentLine >= 0) {
       const lineOffsets: number[] = getLineOffsets(document.getText());
       const start: number = lineOffsets[currentLine];
-      let end = 0;
+      let end: number;
       if (lineOffsets[currentLine + 1] !== undefined) {
         end = lineOffsets[currentLine + 1] - 1;
       } else {

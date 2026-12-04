@@ -10,6 +10,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 - Language service lock file: `vscode-json-languageservice` 5.7.2 (matching the shipped extension) and `axios` 1.21.1.
 - Dependabot ignores major updates that need code changes, and the packages whose newer releases fail the type check.
+- Runtime packages: `yaml-language-server` 1.25.0 (see its changelog for changes to schema handling), `yaml` 2.9.1, `home-assistant-js-websocket` 9.9.0, `axios` 1.21.1, `@vscode/extension-telemetry` 1.5.2, `bufferutil` 4.2.0 and `utf-8-validate` 6.1.0.
+- Development tooling: ESLint 10, `@stylistic/eslint-plugin` 6, mocha 12, `@vscode/test-electron` 3, Prettier 3.10.1, `typescript-json-schema` 0.68.0 and related minor updates, in both lock files. Fixed the three unused assignments that ESLint 10 reports.
+- An npm override moves the `glob` and `minimatch` used by `typescript-json-schema` to patched versions (dev-only).
+- Dependabot also ignores major updates of `vscode-languageclient`, which need a migration.
 
 ### Security
 

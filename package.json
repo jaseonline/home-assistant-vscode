@@ -249,7 +249,7 @@
       {
         "comments": [
           "Colours HA entity IDs (domain.entity_name) and service calls (service: domain.action)",
-          "using distinct scopes for domain, dot, and name \u2014 enabling neon split-colour highlighting.",
+          "using distinct scopes for domain, dot, and name — enabling neon split-colour highlighting.",
           "Service calls detected via Oniguruma lookbehind for 'service:' / 'action:' keys."
         ],
         "scopeName": "ha-entity-patterns.injection",
@@ -868,6 +868,10 @@
       "glob": "$glob",
       "minimatch": "^11.0.10"
     },
-    "serialize-javascript": "^7.1.5"
+    "serialize-javascript": "^7.1.5",
+    "typescript-json-schema": {
+      "glob": "$glob",
+      "minimatch": "^11.0.10"
+    }
   }
 }
