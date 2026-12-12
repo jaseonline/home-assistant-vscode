@@ -22,5 +22,15 @@ jobs:
       id-token: write
       actions: read # Required for Claude to read CI results on PRs
     uses: jaseonline/repo-template/.github/workflows/reusable-claude.yml@e39a8e29bad4071e0bfddd7b6c24171803e206bc # v1.8.0
+    with:
+      # Replaces the v1.8.0 default: same read-only git, gh and file entries, no uv (no Python here), plus the npm
+      # scripts this extension builds with. Not watch or bundle:watch (they never exit).
+      allowed_tools: >-
+        Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git mv:*),
+        Bash(npm ci:*),Bash(npm test:*),Bash(npm run test:unit),Bash(npm run lint:*),Bash(npm run format:*),
+        Bash(npm run compile),Bash(npm run build:theme),Bash(npm run bundle),Bash(npm run bundle:production),
+        Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr list:*),Bash(gh pr comment:*),
+        Bash(gh issue view:*),Bash(gh issue list:*),Bash(gh issue comment:*),
+        Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(mv:*)
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

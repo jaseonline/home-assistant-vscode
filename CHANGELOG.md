@@ -8,6 +8,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Changed
 
+- `@claude` (repo-template v1.8.0, `acceptEdits`) may run the npm scripts this extension builds with: `compile`, `build:theme`, `bundle`, `bundle:production`, `format`, `lint`, `test` and `test:unit`, plus `npm ci`.
 - Language service lock file: `vscode-json-languageservice` 5.7.2 (matching the shipped extension) and `axios` 1.21.1.
 - Dependabot ignores major updates that need code changes, and the packages whose newer releases fail the type check.
 - Runtime packages: `yaml-language-server` 1.25.0 (see its changelog for changes to schema handling), `yaml` 2.9.1, `home-assistant-js-websocket` 9.9.0, `axios` 1.21.1, `@vscode/extension-telemetry` 1.5.2, `bufferutil` 4.2.0 and `utf-8-validate` 6.1.0.
